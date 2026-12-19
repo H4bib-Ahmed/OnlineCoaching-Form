@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1:1 Online Coaching Application | habibstetic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--fg:#f5f5f5;--mute:#9a9aa2;--card:#151517;--line:#2b2b30;--acc:#c6ff3d;--accfg:#0b0b0c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(circle at 85% -10%,rgba(198,255,61,.13),transparent 45%);background-attachment:fixed;color:var(--fg);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+#bar{height:5px;background:var(--line)}
+#fill{height:100%;width:0;background:var(--acc);border-radius:0 4px 4px 0;transition:width .35s}
+.brand{padding:18px 24px 0;font-weight:800;letter-spacing:.18em;font-size:13px;color:var(--acc)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{width:100%;max-width:620px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.n{display:inline-block;background:var(--acc);color:var(--accfg);font-weight:800;font-size:13px;border-radius:6px;padding:4px 9px;margin-bottom:16px}
+h1,h2{margin:0 0 10px;line-height:1.15;font-weight:700}
+h1{font-size:36px;font-weight:800}h2{font-size:27px}
+.intro{color:#d9d9de;font-size:16px;line-height:1.65;margin:0 0 14px}
+.lbl{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.12em;margin:28px 0 12px}
+.feat{display:grid;gap:12px;margin:0 0 26px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.ic{width:46px;height:46px;border-radius:13px;background:rgba(198,255,61,.12);display:grid;place-items:center;margin-bottom:16px}
+.ic svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc h3{margin:0 0 6px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.fc p{margin:0;color:var(--mute);font-size:14px;line-height:1.55}
+.hint{color:var(--mute);margin:0 0 24px;font-size:16px;line-height:1.5}
+input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;font-size:21px;background:transparent;color:var(--fg);border:0;border-bottom:2px solid var(--line);padding:10px 0;outline:0;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{resize:none;height:110px}
+.ph{display:flex;gap:14px}
+.ph select{width:128px;flex:none;appearance:none;-webkit-appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a9aa2' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center}
+.ph select option{background:#151517;color:#f5f5f5}
+.ph input{flex:1;min-width:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);color:var(--fg);border-radius:12px;padding:15px 16px;font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--acc)}.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--acc);background:rgba(198,255,61,.1)}
+.opt.on .k{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.k{min-width:28px;height:28px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.scale{grid-template-columns:repeat(5,1fr)}.scale .opt{justify-content:center;padding:17px 0;font-weight:700}.scale .k{display:none}
+.row{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn{background:var(--acc);color:var(--accfg);border:0;border-radius:12px;padding:15px 30px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;letter-spacing:.02em}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.back{background:none;border:0;color:var(--mute);font:inherit;font-weight:600;cursor:pointer;padding:8px}
+.err{color:#ff6b6b;margin-top:10px;min-height:20px;font-size:15px;font-weight:500}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:18px 0;max-height:300px;overflow:auto}
+.sum div{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.sum div:last-child{border:0}
+.sum b{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.tiny{color:var(--mute);font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="bar"><div id="fill"></div></div>
+<div class="brand">HABIBSTETIC</div>
+<main><div class="wrap" id="app"></div></main>
+<script>
+// ===== SETTINGS =====
+var COACH_NAME = "habibstetic";
+var WHATSAPP_NUMBER = "";   // optional backup button, digits only e.g. 447700900123
+var COACH_EMAIL = "h4bib4hmed1@gmail.com";
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHaonf6r51zk_Deki9Au6tZE_hyUHpv_0sj2O0HyEiouBekHEuL9F-i4rLsOEADaKB/exec";
+// ====================
+
+var CC = [["🇬🇧","United Kingdom","+44",10,10],["🇺🇸","United States","+1",10,10],["🇨🇦","Canada","+1",10,10],["🇮🇪","Ireland","+353",9,9],["🇦🇺","Australia","+61",9,9],["🇳🇿","New Zealand","+64",8,10],["🇦🇪","UAE","+971",9,9],["🇸🇦","Saudi Arabia","+966",9,9],["🇶🇦","Qatar","+974",8,8],["🇰🇼","Kuwait","+965",8,8],["🇧🇭","Bahrain","+973",8,8],["🇴🇲","Oman","+968",8,8],["🇵🇰","Pakistan","+92",10,10],["🇮🇳","India","+91",10,10],["🇧🇩","Bangladesh","+880",10,10],["🇳🇬","Nigeria","+234",10,10],["🇬🇭","Ghana","+233",9,9],["🇰🇪","Kenya","+254",9,9],["🇿🇦","South Africa","+27",9,9],["🇪🇬","Egypt","+20",10,10],["🇲🇦","Morocco","+212",9,9],["🇩🇿","Algeria","+213",9,9],["🇹🇳","Tunisia","+216",8,8],["🇹🇷","Turkey","+90",10,10],["🇫🇷","France","+33",9,9],["🇩🇪","Germany","+49",10,11],["🇪🇸","Spain","+34",9,9],["🇮🇹","Italy","+39",9,10],["🇳🇱","Netherlands","+31",9,9],["🇧🇪","Belgium","+32",9,9],["🇸🇪","Sweden","+46",9,9],["🇳🇴","Norway","+47",8,8],["🇩🇰","Denmark","+45",8,8],["🇵🇹","Portugal","+351",9,9],["🇵🇱","Poland","+48",9,9],["🇷🇴","Romania","+40",9,9],["🇯🇲","Jamaica","+1876",7,7],["🇹🇹","Trinidad and Tobago","+1868",7,7],["🇧🇧","Barbados","+1246",7,7],["🇸🇬","Singapore","+65",8,8],["🇲🇾","Malaysia","+60",9,10],["🇧🇷","Brazil","+55",10,11],["🇲🇽","Mexico","+52",10,10]];
+
+var Q = [
+ {id:"name",label:"What’s your first name?",type:"text",req:1},
+ {id:"goal",label:"What’s your main fitness goal?",type:"choice",opts:["Lose body fat","Build muscle","Body recomposition","Improve strength and fitness","Other"],req:1},
+ {id:"struggle",label:"What’s your biggest struggle with achieving your fitness goals?",type:"long",req:1},
+ {id:"exp",label:"How long have you been training consistently?",type:"choice",opts:["Beginner","Less than 6 months","6–12 months","1–3 years","3+ years"],req:1},
+ {id:"why",label:"Why do you feel you need a coach?",type:"long",req:1},
+ {id:"start",label:"When would you ideally like to start?",type:"choice",opts:["Immediately","Within 2 weeks","Within a month"],req:1},
+ {id:"invest",label:"Are you comfortable investing £150–£200 per month in personalised 1:1 online coaching?",type:"choice",opts:["Yes, I’m ready to invest in my transformation","I’d like more information before deciding","No, this is currently outside my budget"],req:1},
+ {id:"commit",label:"How committed are you to achieving your goals?",hint:"1 = Not committed, 10 = Fully committed",type:"scale",opts:["1","2","3","4","5","6","7","8","9","10"],req:1},
+ {id:"phone",label:"What’s your WhatsApp number?",hint:"Choose your country, then type your number.",type:"phone",req:1},
+ {id:"consent",label:"Do you consent to being contacted via WhatsApp about your application?",hint:"Your answers and WhatsApp number will be used to review your application and contact you about coaching. You can withdraw consent at any time by messaging us on WhatsApp.",type:"choice",opts:["Yes","No"],req:1}
+];
+var A = {}, i = -1, app = document.getElementById("app"), fill = document.getElementById("fill");
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function prog(){fill.style.width=Math.max(0,i)/Q.length*100+"%"}
+function pick(q){return q.type==="choice"||q.type==="scale"}
+
+var FEAT = [
+ ['<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>','Personalised programme','Training built around your goals, schedule and experience.'],
+ ['<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>','Weekly check-in','I review your week and adjust your plan so you keep progressing.'],
+ ['<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>','Message me directly','Stuck or unsure? Send me a message and I’ll help.'],
+ ['<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>','Real accountability','Someone in your corner keeping you consistent.']
+].map(function(f){return '<div class="fc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+f[0]+'</svg></div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join("");
+
+function start(){
+  i=-1;prog();
+  app.innerHTML='<h1>Apply for 1:1 online coaching with '+esc(COACH_NAME)+'</h1><p class="intro">Most people don’t fall short because they lack motivation. They’re following generic plans, guessing their way through training, and have no one keeping them accountable. 1:1 online coaching fixes that: you get a programme built around your goals, schedule and experience, regular check-ins to keep you consistent, and adjustments as you progress, so every session has a purpose. Answer a few quick questions and I’ll see if we’re a good fit.</p><div class="lbl">WHAT YOU GET</div><div class="feat">'+FEAT+'</div><p class="hint">'+Q.length+' quick questions. Takes about 2 minutes.</p><div class="row"><button class="btn" id="go">Start</button></div>';
+  document.getElementById("go").onclick=function(){i=0;show()};
+}
+
+function show(){
+  prog();
+  var q=Q[i],v=A[q.id]||"",h='<div class="n">'+(i+1)+' / '+Q.length+'</div><h2>'+q.label+'</h2><p class="hint">'+(q.hint||"")+'</p>';
+  if(pick(q)){
+    h+='<div class="opts'+(q.type==="scale"?" scale":"")+'">'+q.opts.map(function(o,k){return '<button class="opt'+(v===o?" on":"")+'" data-o="'+esc(o)+'"><span class="k">'+String.fromCharCode(65+k)+'</span>'+esc(o)+'</button>'}).join("")+'</div>';
+  }else if(q.type==="phone"){
+    var ci=A._ci||0;
+    h+='<div class="ph"><select id="cc" aria-label="Country code">'+CC.map(function(c,k){return '<option value="'+k+'"'+(k===ci?' selected':'')+'>'+c[0]+' '+c[2]+'</option>'}).join("")+'</select><input id="f" type="tel" inputmode="tel" placeholder="7123 456789" value="'+esc(A._nat||"")+'" autocomplete="tel-national"></div>';
+  }else if(q.type==="long"){
+    h+='<textarea id="f" placeholder="Type your answer here">'+esc(v)+'</textarea>';
+  }else{
+    h+='<input id="f" type="text" value="'+esc(v)+'" placeholder="Type your answer here" autocomplete="given-name">';
+  }
+  h+='<div class="err" id="err"></div><div class="row">'+(pick(q)?'':'<button class="btn" id="ok">OK</button>')+(i>0?'<button class="back" id="bk">Back</button>':'')+'</div>';
+  app.innerHTML=h;
+  var f=document.getElementById("f");
+  if(f){f.focus();f.onkeydown=function(e){if(e.key==="Enter"&&!(q.type==="long"&&e.shiftKey)){e.preventDefault();next()}}}
+  var ok=document.getElementById("ok");if(ok)ok.onclick=next;
+  var bk=document.getElementById("bk");if(bk)bk.onclick=function(){i--;show()};
+  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    A[q.id]=b.getAttribute("data-o");
+    if(q.id==="consent"&&A[q.id]==="No"){app.innerHTML='<h2>No problem.</h2><p class="hint">We can’t take your application without consent to contact you.</p><div class="row"><button class="btn alt" id="rb">Go back</button></div>';document.getElementById("rb").onclick=show;return}
+    setTimeout(function(){i++;i<Q.length?show():done()},180)}});
+}
+
+function checkPhone(v,ci){
+  if(/[a-z]/i.test(v))return {msg:"Please use numbers only."};
+  var d=v.replace(/\D/g,""),n;
+  if(v.charAt(0)==="+"||d.slice(0,2)==="00"){
+    if(d.slice(0,2)==="00")d=d.slice(2);
+    var best=-1,bl=0;
+    CC.forEach(function(x,k){var dg=x[2].replace(/\D/g,"");if(d.indexOf(dg)===0&&dg.length>bl){best=k;bl=dg.length}});
+    if(best<0){return d.length>=8&&d.length<=15?{full:"+"+d,ci:ci}:{msg:"That number doesn’t look right. Check it and try again."}}
+    if(CC[ci][2]===CC[best][2])best=ci;
+    ci=best;n=d.slice(CC[ci][2].replace(/\D/g,"").length).replace(/^0+/,"");
+  }else{n=d.replace(/^0+/,"")}
+  var c=CC[ci];
+  if(n.length<c[3]||n.length>c[4]||(c[1]==="United Kingdom"&&n.charAt(0)!=="7"))
+    return {msg:c[1]==="United Kingdom"?"UK mobile numbers have 11 digits and start with 07 (e.g. 07123 456789).":"A "+c[1]+" number should have "+(c[3]===c[4]?c[3]:c[3]+"–"+c[4])+" digits, not counting the country code or a leading 0."};
+  return {full:c[2]+n,ci:ci};
+}
+
+function next(){
+  var q=Q[i],f=document.getElementById("f"),v=f.value.trim(),err=document.getElementById("err");
+  if(q.req&&!v){err.textContent="Please fill this in.";return}
+  if(q.type==="phone"){
+    var r=checkPhone(v,+document.getElementById("cc").value);
+    if(r.msg){err.textContent=r.msg;return}
+    A._ci=r.ci;A._nat=v;A.phone=r.full;i++;i<Q.length?show():done();return;
+  }
+  A[q.id]=v;i++;i<Q.length?show():done();
+}
+
+function msg(){
+  return "New coaching application\n\n"+Q.map(function(q){return q.label.replace(/\?$/,"")+": "+(A[q.id]||"-")}).join("\n");
+}
+
+function send(){
+  app.innerHTML='<h2>Sending your application…</h2>';
+  var b=new URLSearchParams();Q.forEach(function(q){b.append(q.id,A[q.id]||"")});
+  fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:b}).then(function(){
+    app.innerHTML='<h2>Thanks, '+esc(A.name)+'! You’re in.</h2><p class="hint">'+esc(COACH_NAME)+' will review your application and message you on WhatsApp.</p>';
+  }).catch(function(){
+    app.innerHTML='<h2>Something went wrong.</h2><p class="hint">Check your connection and try again.</p><div class="row"><button class="btn" id="rt">Try again</button></div>';
+    document.getElementById("rt").onclick=send;
+  });
+}
+
+function done(){
+  i=Q.length;prog();
+  if(SCRIPT_URL){send();return}
+  var wa=WHATSAPP_NUMBER.replace(/\D/g,""),m=msg(),btns="";
+  if(wa)btns+='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(m)+'">Send on WhatsApp</a>';
+  if(COACH_EMAIL)btns+='<a class="btn'+(wa?" alt":"")+'" href="mailto:'+esc(COACH_EMAIL)+'?subject='+encodeURIComponent("Coaching application: "+(A.name||""))+'&body='+encodeURIComponent(m)+'">Send by email</a>';
+  app.innerHTML='<h2>Thanks, '+esc(A.name)+'! One last step.</h2><p class="hint">Tap send so '+esc(COACH_NAME)+' receives your application.</p><div class="sum">'+Q.map(function(q){return '<div><b>'+esc(q.label)+'</b>'+esc(A[q.id]||"-")+'</div>'}).join("")+'</div><div class="row">'+btns+'</div>';
+}
+start();
+</script>
+</body>
+</html>
